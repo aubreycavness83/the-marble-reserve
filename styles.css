@@ -1,0 +1,2693 @@
+:root {
+    --primary: #132b3a;
+    --secondary: #b69b41;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    z-index: 10000;
+    padding: 0.5rem 1rem;
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #2f2f2f;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading {
+    font-family: "Cinzel Decorative", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-weight: 300;
+}
+
+.subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.container {
+    width: 90%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.4rem 5%;
+    transition: background 0.5s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+
+.site-nav.scrolled {
+    background: rgba(24, 85, 121, 0.99);
+    padding: 0.9rem 5%;
+    box-shadow: 0 2px 40px rgba(0, 0, 0, 0.5);
+}
+
+.site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-nav__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.site-nav__logo-img {
+    height: 100%;
+    width: 250px;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: opacity 0.3s ease;
+}
+
+.site-nav__logo span {
+    color: var(--secondary);
+}
+
+.site-nav__list {
+    list-style: none;
+    display: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.site-nav__link {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-family: "Playfair Display", serif;
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.site-nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--secondary);
+    transition: width 0.35s ease;
+}
+
+.site-nav__link:hover {
+    color: #fff;
+}
+
+.site-nav__link:hover::after {
+    width: 100%;
+}
+
+.site-nav__link--cta {
+    border: 1px solid var(--secondary) !important;
+    padding: 0.4rem 1.2rem !important;
+    color: var(--secondary) !important;
+    border-radius: 1px;
+    transition: background 0.3s, color 0.3s !important;
+}
+
+.site-nav__link--cta:hover {
+    background: var(--secondary) !important;
+    color: var(--primary) !important;
+}
+
+.site-nav__link--cta::after {
+    display: none !important;
+}
+
+.site-nav__toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.site-nav__toggle span {
+    display: block;
+    width: 26px;
+    height: 1.5px;
+    background: #fff;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.site-nav__drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 400px;
+    height: 100vh;
+    background: #17394e;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .site-nav__drawer {
+        width: 550px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-nav__drawer {
+        width: 400px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-nav__drawer {
+        width: 400px;
+    }
+}
+
+@media (max-width: 425px) {
+    .site-nav__drawer {
+        width: 350px;
+    }
+}
+
+@media (max-width: 320px) {
+    .site-nav__drawer {
+        width: 275px;
+    }
+}
+
+.site-nav__drawer.open {
+    transform: translateX(0);
+}
+
+.site-nav__close {
+    position: absolute;
+    top: 1.4rem;
+    left: 1.4rem;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+}
+
+.site-nav__close span {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: #fff;
+    position: absolute;
+}
+
+.site-nav__close span:first-child {
+    transform: rotate(45deg);
+}
+
+.site-nav__close span:last-child {
+    transform: rotate(-45deg);
+}
+
+.site-nav__drawer ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.2rem;
+}
+
+.site-nav__drawer-link {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-family: "Cormorant Infant", serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.site-nav__drawer-link:hover {
+    color: #fff;
+}
+
+.site-nav__drawer-cta {
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: #fff;
+    text-decoration: none;
+    font-family: "Cormorant Infant", serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+}
+
+.site-nav__drawer-cta:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    background: transparent;
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+    font-family: "Playfair Display", serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--secondary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 0;
+}
+
+.btn-primary:hover {
+    color: white;
+}
+
+.btn-primary:hover::before {
+    transform: scaleX(1);
+}
+
+.btn-primary__text {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-primary__shimmer {
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transform: skewX(-20deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   HERO — slide-up photo reveal
+══════════════════════════════════════ */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 200vh;
+}
+
+.hero__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+/* ── Layer 1: solid dark background + text ── */
+.hero__text-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero__smoke {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+}
+
+.hero__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: white;
+    padding: 0 1rem;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+    margin-bottom: 1.2rem;
+}
+
+.hero__title {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 6rem;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1.6rem;
+    overflow: hidden;
+}
+
+.hero__title-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.hero__title-line:nth-child(1) {
+    transition-delay: 0.4s;
+}
+
+.hero__title-line:nth-child(2) {
+    transition-delay: 0.65s;
+}
+
+.hero__title em {
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.hero__sub {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease 0.9s, transform 0.9s ease 0.9s;
+}
+
+[data-reveal].hero__subtitle.revealed,
+.hero__title-line.revealed,
+.hero__sub.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Layer 2: photo — starts off-screen below, slides up to cover ── */
+.hero__photo-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform: translateY(100%);
+    will-change: transform;
+    overflow: hidden;
+}
+
+.hero__photo-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* ── Brand card: inside photo layer, fades in when photo is up ── */
+.hero__card-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.hero__card {
+    background: rgba(19, 43, 58, 0.72);
+    border: 1px solid rgba(210, 178, 75, 0.35);
+    padding: 3.5rem 4rem;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hero__card-location {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1.2rem;
+}
+
+.hero__card-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--secondary);
+    margin: 0 auto 1.4rem;
+    opacity: 0.6;
+}
+
+.hero__card-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+}
+
+.hero__card-name em {
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.hero__card-ornament {
+    width: 160px;
+    margin: 0 auto 1.6rem;
+    color: var(--secondary);
+}
+
+.hero__card-desc {
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+/* ── Scroll indicator ── */
+.hero__scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeInUp 1s ease 2s forwards;
+    opacity: 0;
+}
+
+.hero__scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+
+    0%,
+    100% {
+        transform: scaleY(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scaleY(0.6);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ══════════════════════════════════════
+   THE CUTS — horizontal scroll
+══════════════════════════════════════ */
+.cuts {
+    position: relative;
+    background: var(--primary);
+    padding: 3rem 0;
+}
+
+.cuts__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 2rem;
+}
+
+.cuts__heading {
+    font-size: 3rem;
+    color: #fff;
+}
+
+.cuts__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.cuts__track-wrap {
+    overflow-x: auto;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.cuts__track-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+.cuts__track-wrap.dragging {
+    cursor: grabbing;
+}
+
+.cuts__track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+    user-select: none;
+    list-style: none;
+}
+
+.cuts__card {
+    width: auto;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(210, 178, 75, 0.18);
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.cuts__card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(210, 178, 75, 0.5);
+}
+
+.cuts__card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+}
+
+.cuts__card-img {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+}
+
+.cuts__card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+}
+
+.cuts__card:hover .cuts__card-img img {
+    transform: scale(1.08);
+}
+
+.cuts__card-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(19, 43, 58, 0.8) 0%, transparent 50%);
+}
+
+.cuts__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.4rem;
+}
+
+.cuts__card-img.is-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cuts__card-grade {
+    display: block;
+    position: relative;
+    font-size: 0.8rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.cuts__card-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.8rem;
+    color: #fff;
+    font-weight: 300;
+}
+
+.cuts__card-desc {
+    font-size: 1rem;
+    color: white;
+    line-height: 1.7;
+}
+
+.cuts__card-price {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.5rem;
+    color: var(--secondary);
+    font-weight: 300;
+}
+
+/* drag hint shimmer on track wrapper */
+.cuts__track-wrap::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    background: linear-gradient(to right, transparent, rgba(19, 43, 58, 0.9));
+    pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   THE CRAFT
+══════════════════════════════════════ */
+.craft {
+    position: relative;
+    background: #0d1f2a;
+    padding: 3rem 0;
+    overflow: hidden;
+}
+
+.craft__flame-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+}
+
+.craft__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.craft__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 2rem;
+}
+
+.craft__text h2 {
+    font-size: 3.5rem;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.craft__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.craft__text h2 em {
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.craft__body {
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.craft__pillars {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.craft__pillar {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.craft__pillar.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.craft__pillar-num {
+    color: var(--secondary);
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.craft__pillar-num svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.craft__pillar-num img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(73%) sepia(44%) saturate(600%) hue-rotate(2deg) brightness(92%);
+}
+
+.craft__visual {
+    position: relative;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+}
+
+.craft__visual.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.craft__img-frame {
+    position: relative;
+    overflow: hidden;
+}
+
+.craft__img-frame img {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.85) saturate(1.2);
+}
+
+.craft__img-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            transparent 40%,
+            rgba(210, 178, 75, 0.12) 100%);
+    pointer-events: none;
+}
+
+.craft__temp-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1.5rem;
+    background: var(--primary);
+    border: 1px solid rgba(210, 178, 75, 0.3);
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.craft__temp-value {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--secondary);
+    line-height: 1;
+}
+
+.craft__temp-unit {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.8rem;
+    color: var(--secondary);
+}
+
+.craft__temp-label {
+    display: block;
+    width: 100%;
+    font-size: 1rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: white;
+    margin-top: 0.2rem;
+}
+
+/* ══════════════════════════════════════
+   wine-cellar
+══════════════════════════════════════ */
+.wine-cellar {
+    background: #f7f4ef;
+    padding: 3rem 0;
+}
+
+.wine-cellar__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.wine-cellar__heading {
+    font-size: 3.5rem;
+    color: var(--primary);
+    font-weight: 300;
+}
+
+.wine-cellar__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.wine-cellar__intro {
+    max-width: 560px;
+    margin: 0 auto;
+    color: black;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.wine-cellar__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.wine-cellar__card {
+    perspective: 1000px;
+    height: 440px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.wine-cellar__card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wine-cellar__card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wine-cellar__card:hover .wine-cellar__card-inner,
+.wine-cellar__card.flipped .wine-cellar__card-inner {
+    transform: rotateY(180deg);
+}
+
+.wine-cellar__front,
+.wine-cellar__back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    padding: 2.4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid rgba(19, 43, 58, 0.12);
+}
+
+.wine-cellar__front {
+    background: #fff;
+    padding: 0;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.wine-cellar__img {
+    width: 100%;
+    height: 275px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.wine-cellar__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.wine-cellar__card:hover .wine-cellar__img img {
+    transform: scale(1.05);
+}
+
+
+.wine-cellar__front-body {
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.wine-cellar__back {
+    background: var(--primary);
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: 1rem;
+}
+
+.wine-cellar__icon {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 40px;
+    height: 40px;
+    color: var(--secondary);
+    opacity: 0.6;
+}
+
+.wine-cellar__name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.7rem;
+    color: var(--primary);
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+}
+
+.wine-cellar__label {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--secondary);
+    font-family: "Cormorant Infant", sans-serif;
+}
+
+.wine-cellar__back p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* ══════════════════════════════════════
+   EXPERIENCE MARQUEE BAR
+══════════════════════════════════════ */
+.marquee {
+    background: var(--secondary);
+    padding: 1.2rem 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.marquee__wrap {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee__track {
+    display: inline-block;
+    animation: marqueeScroll 28s linear infinite;
+    white-space: nowrap;
+}
+
+.marquee__track span {
+    font-family: "Playfair Display", serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary);
+    padding: 0 2rem;
+}
+
+.marquee__sep {
+    color: rgba(19, 43, 58, 0.5);
+    padding: 0 0.5rem;
+    letter-spacing: 0;
+}
+
+@keyframes marqueeScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee:hover .marquee__track {
+    animation-play-state: paused;
+}
+
+/* ══════════════════════════════════════
+   RESERVATIONS
+══════════════════════════════════════ */
+.reservation {
+    background: var(--primary);
+    border-top: 1px solid rgba(210, 178, 75, 0.25);
+    padding: 3rem 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.reservation__bg-lines {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 79px,
+            rgba(255, 255, 255, 0.5) 79px,
+            rgba(255, 255, 255, 0.5) 80px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 79px,
+            rgba(255, 255, 255, 0.5) 79px,
+            rgba(255, 255, 255, 0.5) 80px);
+}
+
+.reservation__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.reservation__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1rem;
+}
+
+.reservation__heading {
+    font-size: 3.5rem;
+    color: #fff;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-left: -8px;
+}
+
+.reservation__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: var(--secondary);
+
+}
+
+.reservation__heading em {
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.reservation__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.reservation__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reservation__detail.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reservation__detail-label {
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+
+.reservation__detail-value {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.reservation__detail-value a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── Form ── */
+.reservation__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.reservation__form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.reservation__form-row--full {
+    grid-template-columns: 1fr;
+}
+
+.form-field {
+    position: relative;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 1rem 0 0.6rem;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-field select option {
+    background: var(--primary);
+    color: #fff;
+}
+
+.form-field textarea {
+    resize: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color: transparent;
+}
+
+.form-field__line {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--secondary);
+    transition: width 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.form-field input:focus~.form-field__line,
+.form-field textarea:focus~.form-field__line,
+.form-field select:focus~.form-field__line {
+    width: 100%;
+}
+
+.form-field label {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    color: #ffffff;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    pointer-events: none;
+    transition: top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+}
+
+.form-field input:focus~label,
+.form-field input:not(:placeholder-shown)~label,
+.form-field textarea:focus~label,
+.form-field textarea:not(:placeholder-shown)~label,
+.form-field select:focus~label,
+.form-field select:not([value=""])~label,
+.form-field label.form-field__label--up,
+.form-field .form-field__label--up {
+    top: -0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.form-field input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 1;
+    cursor: pointer;
+}
+
+.form-field input[type="date"] {
+    font-family: "Playfair Display", serif;
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.form-field input[type="date"]::-webkit-datetime-edit {
+    font-family: "Playfair Display", serif;
+    color: #ffffff;
+}
+
+.reservation__submit {
+    align-self: flex-start;
+}
+
+.reservation__note {
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-top: 1rem;
+}
+
+.reservation__status {
+    font-size: 0.88rem;
+    color: var(--secondary);
+    letter-spacing: 1px;
+    min-height: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.site-footer {
+    background: #0d1f2a;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(210, 178, 75, 0.15);
+}
+
+.site-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    filter: brightness(0) invert(1);
+    transition: opacity 0.3s ease;
+}
+
+.site-footer__logo {
+    width: 300px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.site-footer__nav {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.site-footer__nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.site-footer__nav a:hover {
+    color: var(--secondary);
+}
+
+.site-footer__copy {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 2rem;
+    font-size: 1.1rem;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* ══════════════════════════════════════
+   CRAFT TEXT reveal
+══════════════════════════════════════ */
+[data-craft-text] {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+[data-craft-text].visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ══════════════════════════════════════
+   REDUCED MOTION (WCAG 2.3.3)
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hero__subtitle,
+    .hero__title-line,
+    .hero__sub {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero__photo-layer {
+        transform: none;
+    }
+
+    [data-craft-text],
+    .craft__visual,
+    .craft__pillar,
+    .wine-cellar__card,
+    .reservation__detail {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+
+/* ── 1024px ── */
+@media (max-width: 1024px) {
+
+    /* Headings */
+    .cuts__heading,
+    .craft__text h2,
+    .wine-cellar__heading,
+    .reservation__heading {
+        font-size: 3rem;
+    }
+
+    /* Hero */
+    .hero__title {
+        font-size: 3rem;
+    }
+
+    .hero__card {
+        padding: 2rem 1.8rem;
+    }
+
+    .hero__card-name {
+        font-size: 2.4rem;
+    }
+
+    /* Cuts — 2-column grid */
+    .cuts__track {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Craft — stack image above text */
+    .craft__grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .craft__visual {
+        order: -1;
+    }
+
+    .craft__temp-badge {
+        bottom: -1rem;
+        left: -0.8rem;
+    }
+
+    /* Wine cellar — 2 columns */
+    .wine-cellar__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Reservation — stack */
+    .reservation__grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .reservation__form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+    .site-footer__inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .site-footer__nav {
+        justify-content: center;
+    }
+
+    .site-footer__logo {
+        width: 220px;
+    }
+
+    /* Images */
+    .cuts__card-img,
+    .cuts__card-img img {
+        width: 100%;
+        height: 400px;
+    }
+
+    .craft__img-frame img {
+        width: 100%;
+        height: 400px;
+    }
+
+    .wine-cellar__img,
+    .wine-cellar__img img {
+        width: 100%;
+        height: 400px;
+    }
+
+    .wine-cellar__card {
+        height: 520px;
+    }
+}
+
+/* ── 768px ── */
+@media (max-width: 768px) {
+
+    /* Headings */
+    .cuts__heading,
+    .craft__text h2,
+    .wine-cellar__heading,
+    .reservation__heading {
+        font-size: 3rem;
+    }
+
+    /* Hero */
+    .hero__title {
+        font-size: 3rem;
+    }
+
+    .hero__card {
+        padding: 2rem 1.8rem;
+    }
+
+    .hero__card-name {
+        font-size: 2.4rem;
+    }
+
+    /* Cuts — 2 columns */
+    .cuts__track {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Wine cellar — 2 columns */
+    .wine-cellar__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Footer */
+    .site-footer__inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .site-footer__nav {
+        justify-content: center;
+    }
+
+    .site-footer__logo {
+        width: 220px;
+    }
+
+    /* Images */
+    .cuts__card-img,
+    .cuts__card-img img {
+        width: 100%;
+        height: 400px;
+    }
+
+    .craft__img-frame img {
+        width: 100%;
+        height: 400px;
+    }
+
+    .wine-cellar__img,
+    .wine-cellar__img img {
+        width: 100%;
+        height: 400px;
+    }
+
+    .wine-cellar__card {
+        height: 520px;
+    }
+}
+
+/* ── 500px — cuts & wine single column ── */
+@media (max-width: 500px) {
+
+    /* Cuts — single column */
+    .cuts__track {
+        grid-template-columns: 1fr;
+    }
+
+    .cuts__card {
+        width: 100%;
+    }
+
+    /* Wine cellar — single column */
+    .wine-cellar__grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Wine card tall enough for 300px image + body text */
+    .wine-cellar__img,
+    .wine-cellar__img img {
+        height: 260px;
+    }
+
+    .wine-cellar__card {
+        height: 460px;
+    }
+}
+
+/* ── 425px ── */
+@media (max-width: 425px) {
+
+    /* Headings */
+    .cuts__heading,
+    .craft__text h2,
+    .wine-cellar__heading,
+    .reservation__heading {
+        font-size: 2.6rem;
+    }
+
+    /* Hero */
+    .hero__sticky,
+    .menu-hero {
+        height: 93vh;
+    }
+
+    .hero__title {
+        font-size: 2.6rem;
+    }
+
+    .hero__subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero__content,
+    .menu-hero__content {
+        padding: 0 1.5rem;
+    }
+
+    .menu-hero__subtitle {
+        padding: 0;
+    }
+
+    .hero__card {
+        padding: 1.6rem 1.4rem;
+    }
+
+    .hero__card-name {
+        font-size: 2rem;
+    }
+
+    /* Cuts — single column */
+    .cuts__track {
+        grid-template-columns: 1fr;
+    }
+
+    .cuts__card {
+        width: 100%;
+    }
+
+    /* Wine cellar — single column */
+    .wine-cellar__grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reservation */
+    .reservation__heading {
+        font-size: 2.6rem;
+    }
+
+    /* Images — 300px height, full width */
+    .cuts__card-img,
+    .cuts__card-img img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Craft image — 300px */
+    .craft__img-frame img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Wine cellar — image + card tall enough for text */
+    .wine-cellar__img,
+    .wine-cellar__img img {
+        width: 100%;
+        height: 260px;
+    }
+
+    .wine-cellar__card {
+        height: 460px;
+    }
+
+    /* Footer */
+    .site-footer__logo {
+        width: 180px;
+    }
+}
+
+/* ── 375px ── */
+@media (max-width: 375px) {
+
+    /* Headings */
+    .cuts__heading,
+    .craft__text h2,
+    .wine-cellar__heading,
+    .reservation__heading {
+        font-size: 2.3rem;
+    }
+
+    /* Cuts & Wine cellar — single column */
+    .cuts__track {
+        grid-template-columns: 1fr;
+    }
+
+    .cuts__card {
+        width: 100%;
+    }
+
+    .wine-cellar__grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hero */
+    .hero__sticky,
+    .menu-hero {
+        height: 93vh;
+    }
+
+    .hero__title {
+        font-size: 2.3rem;
+    }
+
+    .hero__subtitle,
+    .menu-hero__subtitle {
+        padding: 0;
+    }
+
+    .hero__content,
+    .menu-hero__content {
+        padding: 0 1.5rem;
+    }
+
+    .hero__card-name {
+        font-size: 1.8rem;
+    }
+
+    /* Craft temp badge — pull it in so it doesn't overflow */
+    .craft__temp-badge {
+        bottom: 0;
+        left: 0;
+        position: relative;
+        margin-top: 1.5rem;
+    }
+
+    /* Images — 300px height, full width */
+    .cuts__card-img,
+    .cuts__card-img img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Craft image — 300px */
+    .craft__img-frame img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Wine cellar — image + card tall enough for text */
+    .wine-cellar__img,
+    .wine-cellar__img img {
+        width: 100%;
+        height: 260px;
+    }
+
+    .wine-cellar__card {
+        height: 460px;
+    }
+
+    /* Site footer */
+    .site-footer__logo {
+        width: 160px;
+    }
+}
+
+/* ── 320px ── */
+@media (max-width: 320px) {
+
+    /* Navbar logo */
+    .site-nav__logo-img {
+        width: 180px;
+    }
+
+    /* Headings */
+    .cuts__heading,
+    .craft__text h2,
+    .wine-cellar__heading,
+    .reservation__heading {
+        font-size: 2rem;
+    }
+
+    /* Hero */
+    .hero__sticky,
+    .menu-hero {
+        height: 93vh;
+    }
+
+    .hero__title {
+        font-size: 2rem;
+    }
+
+    .hero__subtitle,
+    .menu-hero__subtitle {
+        padding: 0;
+    }
+
+    .hero__content,
+    .menu-hero__content {
+        padding: 0 1.5rem;
+    }
+
+    .hero__card {
+        width: 95%;
+    }
+
+    .hero__card-name {
+        font-size: 1.6rem;
+    }
+
+    /* Reservation form */
+    .btn-primary {
+        padding: 0.8rem 1.6rem;
+        font-size: 0.85rem;
+    }
+
+    /* Images — 300px height, full width */
+    .cuts__card-img,
+    .cuts__card-img img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Craft image — 300px */
+    .craft__img-frame img {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Wine cellar — image + card tall enough for text */
+    .wine-cellar__img,
+    .wine-cellar__img img {
+        width: 100%;
+        height: 240px;
+    }
+
+    .wine-cellar__card {
+        height: 450px;
+    }
+
+    /* Footer */
+    .site-footer__logo {
+        width: 140px;
+    }
+
+    .site-footer__nav {
+        gap: 1.2rem;
+    }
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — BODY SCOPE
+══════════════════════════════════════ */
+body.menu-page {
+    background: var(--primary);
+    color: #e8e4de;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — VIDEO HERO
+══════════════════════════════════════ */
+.menu-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.menu-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.menu-hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.menu-hero__title {
+    font-family: "Cinzel Decorative", serif;
+    font-size: clamp(2.2rem, 7vw, 5rem);
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+}
+
+
+.menu-hero__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: white;
+    padding: 0 1rem;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — HEADER
+══════════════════════════════════════ */
+.menu-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(210, 178, 75, 0.2);
+}
+
+.menu-header__title {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 3rem;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+}
+
+.menu-header__location {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — BODY WRAPPER
+══════════════════════════════════════ */
+.menu-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem 2rem;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — SECTIONS
+══════════════════════════════════════ */
+.menu-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.menu-section--last {
+    border-bottom: none;
+}
+
+.menu-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    padding-bottom: 4rem;
+}
+
+.menu-section__title {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--secondary);
+}
+
+.menu-section__rule {
+    width: 80px;
+    height: 1px;
+    background: var(--secondary);
+    margin: 0 auto;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — 2-COLUMN GRID
+══════════════════════════════════════ */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 5rem;
+    align-items: start;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — ITEMS
+══════════════════════════════════════ */
+.menu-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+}
+
+.menu-item__img {
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.menu-item__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.menu-item__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-item__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.menu-item__name {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: white;
+    letter-spacing: 3px;
+    line-height: 1.35;
+}
+
+.menu-item__price {
+    font-family: "Cormorant Infant", serif;
+    font-size: 1.1rem;
+    color: var(--secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+
+.menu-item__desc {
+    font-size: 1rem;
+    color: white;
+    font-style: italic;
+    line-height: 1.55;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — LIST LAYOUT (Steaks)
+══════════════════════════════════════ */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item--wide {
+    padding: 1.1rem 0;
+}
+
+.menu-item--wide .menu-item__name {
+    font-size: 0.85rem;
+}
+
+.menu-divider {
+    height: 1px;
+    background: rgba(210, 178, 75, 0.22);
+    margin: 0.4rem 0;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — WINE SECTION
+══════════════════════════════════════ */
+.menu-wine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 5rem;
+    align-items: start;
+}
+
+.menu-wine-col__heading {
+    font-family: "Cormorant Infant", serif;
+    font-size: 1.1rem;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--secondary);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — FOOTER NOTE
+══════════════════════════════════════ */
+.menu-footer {
+    text-align: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 2.5rem;
+}
+
+.menu-footer p {
+    font-size: 1rem;
+    color: white;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    line-height: 2.2;
+}
+
+/* ══════════════════════════════════════
+   MENU PAGE — RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .menu-hero__title {
+        font-size: 3rem;
+    }
+
+    .menu-header__title {
+        font-size: 3rem;
+    }
+
+    .menu-grid,
+    .menu-wine-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .menu-body {
+        padding: 0 3rem 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-hero__title {
+        font-size: 3rem;
+    }
+
+    .menu-header__title {
+        font-size: 3rem;
+    }
+
+    .menu-body {
+        padding: 0 2rem 4rem;
+    }
+}
+
+@media (max-width: 425px) {
+    .menu-hero__title {
+        font-size: 2.6rem;
+    }
+
+    .menu-header__title {
+        font-size: 2.6rem;
+    }
+
+    .menu-item__img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .menu-item__name {
+        font-size: 0.78rem;
+    }
+
+    .menu-body {
+        padding: 0 1.2rem 3rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .menu-hero__title {
+        font-size: 2.3rem;
+    }
+
+    .menu-header__title {
+        font-size: 2.3rem;
+    }
+
+    .menu-item__img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .menu-item__name {
+        font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .menu-hero__title {
+        font-size: 2rem;
+    }
+
+    .menu-header__title {
+        font-size: 2rem;
+    }
+
+    .menu-item__img {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+
+/* ══════════════════════════════════════
+   ABOUT PAGE — BODY SCOPE
+══════════════════════════════════════ */
+body.about-page {
+    background: var(--primary);
+    color: #e8e4de;
+}
+
+/* ══════════════════════════════════════
+   ABOUT PAGE — ORIGIN STORY
+══════════════════════════════════════ */
+.about-origin {
+    padding: 3rem 0;
+    background: var(--primary);
+}
+
+.about-origin__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-origin__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.about-origin__heading {
+    font-size: 3rem;
+    font-family: "Cinzel Decorative", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-weight: 300;
+    color: white;
+    line-height: 1.15;
+}
+
+.about-origin__subtitle {
+    font-family: "Cormorant Infant", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    color: var(--secondary);
+
+}
+
+.about-origin__heading em {
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.about-origin__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    color: rgba(232, 228, 222, 0.8);
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+.about-origin__visual {
+    position: relative;
+}
+
+.about-origin__img-frame {
+    overflow: hidden;
+}
+
+.about-origin__img-frame img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.about-origin__img-frame:hover img {
+    transform: scale(1.04);
+}
+
+
+/* reveal states */
+[data-about-reveal="left"] {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+[data-about-reveal="right"] {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+[data-about-reveal].visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ══════════════════════════════════════
+   ABOUT PAGE — NUMBERS STRIP
+══════════════════════════════════════ */
+.about-numbers {
+    background: white;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(210, 178, 75, 0.15);
+    border-bottom: 1px solid rgba(210, 178, 75, 0.15);
+}
+
+.about-numbers__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+}
+
+.about-numbers__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.2rem 1.5rem;
+}
+
+.about-numbers__item:last-child {
+    border-right: none;
+}
+
+.about-numbers__value {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--secondary);
+    line-height: 1;
+}
+
+.about-numbers__suffix {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2.8rem;
+    color: var(--secondary);
+}
+
+.about-numbers__label {
+    font-size: 0.9rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--primary);
+    max-width: 130px;
+    line-height: 1.7;
+}
+
+/* ══════════════════════════════════════
+   ABOUT PAGE — TEAM
+══════════════════════════════════════ */
+.about-standards {
+    background: #0a1a24;
+    padding: 4rem 0;
+    border-top: 1px solid rgba(210, 178, 75, 0.15);
+}
+
+.about-standards__header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.about-standards__heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #fff;
+    line-height: 1.15;
+}
+
+.about-standards__heading em {
+    font-style: italic;
+    color: var(--secondary);
+}
+
+.about-standards__rule {
+    width: 60px;
+    height: 1px;
+    background: var(--secondary);
+    opacity: 0.6;
+}
+
+.about-standards__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.about-standards__card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(210, 178, 75, 0.15);
+    padding: 0 2.5rem 2.5rem;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.4s ease;
+}
+
+.about-standards__card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-standards__card:hover {
+    border-color: rgba(210, 178, 75, 0.45);
+}
+
+.about-standards__photo {
+    width: calc(100% + 5rem);
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    height: 300px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    margin-bottom: 1.6rem;
+}
+
+.about-standards__name {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 1.1rem;
+    color: var(--secondary);
+    letter-spacing: 1.5px;
+    font-weight: 400;
+}
+
+.about-standards__bio {
+    font-size: 1rem;
+    color: white;
+    line-height: 1.75;
+    margin-top: 0.3rem;
+}
+
+/* ── About page responsive ── */
+@media (max-width: 1024px) {
+    .about-origin__heading {
+        font-size: 3rem;
+    }
+
+    .about-origin__grid,
+    .about-sourcing__grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    /* Image on top */
+    .about-origin__visual {
+        order: -1;
+    }
+
+    .about-origin__badge {
+        bottom: -1rem;
+        right: -0.8rem;
+    }
+
+    .about-numbers__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-standards__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-origin__img-frame img,
+    .about-standards__photo {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-origin__heading {
+        font-size: 3rem;
+    }
+
+    .about-numbers__item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 2rem 1rem;
+    }
+
+    .about-numbers__item:last-child {
+        border-bottom: none;
+    }
+
+    .about-standards__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-origin__img-frame img,
+    .about-standards__photo {
+        height: 500px;
+    }
+}
+
+@media (max-width: 425px) {
+    .about-origin__heading {
+        font-size: 2.6rem;
+    }
+
+    .about-standards__heading {
+        font-size: 2.6rem;
+    }
+
+    .about-numbers__value {
+        font-size: 3rem;
+    }
+
+    .about-origin__img-frame img,
+    .about-standards__photo {
+        height: 400px;
+    }
+}
+
+@media (max-width: 375px) {
+    .about-origin__heading {
+        font-size: 2.3rem;
+    }
+
+    .about-standards__heading {
+        font-size: 2.3rem;
+    }
+
+    .about-numbers__value {
+        font-size: 2.6rem;
+    }
+
+    .about-origin__img-frame img,
+    .about-standards__photo {
+        height: 400px;
+    }
+}
+
+@media (max-width: 320px) {
+    .about-origin__heading {
+        font-size: 2rem;
+    }
+
+    .about-standards__heading {
+        font-size: 2rem;
+    }
+
+    .about-numbers__value {
+        font-size: 2.2rem;
+    }
+
+    .about-origin__img-frame img,
+    .about-standards__photo {
+        height: 400px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-about-reveal],
+    .about-standards__card,
+    .about-sourcing__pillar {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

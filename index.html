@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Marble Reserve | Scottsdale, AZ</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+
+    <!-- SEO -->
+    <meta name="description"
+        content="The Marble Reserve is a premier steakhouse in Scottsdale, AZ. Hand-selected dry-aged cuts, live-fire cooking, and a curated wine cellar — reserve your table tonight." />
+    <meta name="keywords"
+        content="steakhouse Scottsdale, dry aged steak, fine dining Arizona, live fire grill, wagyu beef, tomahawk ribeye, wine cellar, The Marble Reserve" />
+    <meta name="author" content="The Marble Reserve" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:title" content="The Marble Reserve | Scottsdale, AZ" />
+    <meta property="og:description"
+        content="Hand-selected dry-aged cuts, live-fire cooking, and a curated wine cellar in the heart of Scottsdale, AZ." />
+    <meta property="og:image" content="images/open-graph.webp" />
+    <meta property="og:site_name" content="The Marble Reserve" />
+    <meta property="og:url" content="https://www.themarblereserve.com/" />
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300..700;1,300..700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div data-component="navbar.html"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <main id="main-content">
+
+        <section class="hero" id="hero" aria-label="Hero — The Marble Reserve">
+            <div class="hero__sticky" id="heroSticky">
+                <div class="hero__text-layer">
+                    <canvas class="hero__smoke" id="heroSmoke" aria-hidden="true"></canvas>
+                    <div class="hero__content">
+                        <h1 class="hero__title">
+                            <span class="hero__title-line">THE MARBLE <em>RESERVE</em></span>
+                        </h1>
+                        <p class="hero__subtitle" data-reveal>A private collection of prime cuts and wine vintages</p>
+                    </div>
+                </div>
+                <div class="hero__photo-layer" id="heroPhotoLayer" aria-hidden="true">
+                    <img src="images/hero-steak.webp" alt="A perfectly seared steak at The Marble Reserve" />
+                </div>
+                <div class="hero__card-wrap" id="heroCardPhase">
+                    <div class="hero__card" id="heroCard">
+                        <span class="hero__card-location">SCOTTSDALE, AZ &nbsp;&#8212;&nbsp; Est. 2024</span>
+                        <div class="hero__card-rule" aria-hidden="true"></div>
+                        <h2 class="hero__card-name">CHISELED BY <em>FIRE</em></h2>
+                        <div class="hero__card-ornament" aria-hidden="true">
+                            <svg viewBox="0 0 160 18" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                <line x1="0" y1="9" x2="60" y2="9" stroke="currentColor" stroke-width="0.75" />
+                                <circle cx="80" cy="9" r="4" stroke="currentColor" stroke-width="0.75" />
+                                <line x1="70" y1="9" x2="74" y2="9" stroke="currentColor" stroke-width="0.75" />
+                                <line x1="86" y1="9" x2="90" y2="9" stroke="currentColor" stroke-width="0.75" />
+                                <line x1="100" y1="9" x2="160" y2="9" stroke="currentColor" stroke-width="0.75" />
+                            </svg>
+                        </div>
+                        <p class="hero__card-desc">Every hand-selected cut is aged to perfection within our custom
+                            vault. This is the definitive intersection of the perfect sear and the world’s finest
+                            cellar.</p>
+                        <a href="#reserve" class="btn-primary">
+                            <span class="btn-primary__text">Secure Your Table</span>
+                            <span class="btn-primary__shimmer" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__scroll" id="heroScroll" aria-hidden="true">
+                <span>Scroll</span>
+                <div class="hero__scroll-line"></div>
+            </div>
+        </section>
+
+        <section class="cuts" id="cuts" aria-labelledby="cuts-heading">
+            <div class="container">
+                <div class="cuts__header">
+                    <h2 class="cuts__heading" id="cuts-heading">PRIMARY CUTS</h2>
+                    <p class="cuts__subtitle" aria-hidden="true">A definitive selection of the world's finest beef</p>
+                </div>
+                <div class="cuts__track-wrap" role="region" aria-label="Signature cuts — scroll horizontally to browse"
+                    tabindex="0">
+                    <ul class="cuts__track" id="cutsTrack" role="list">
+                        <li class="cuts__card">
+                            <a href="menu.html" class="cuts__card-link">
+                                <article aria-label="Tomahawk Ribeye">
+                                    <div class="cuts__card-img" aria-hidden="true"><img src="images/cuts-tomahawk.webp"
+                                            alt="Tomahawk Ribeye — long-bone cut with a salt-crusted sear" />
+                                    </div>
+                                    <div class="cuts__card-body">
+                                        <span class="cuts__card-grade">SIGNATURE CUT &#183; 45-Day Dry Aged</span>
+                                        <h3 class="cuts__card-name">Tomahawk Ribeye</h3>
+                                        <p class="cuts__card-desc">An impressive long-bone ribeye, expertly seared to
+                                            develop a rich, salt-crusted exterior while maintaining a succulent, buttery
+                                            center.</p>
+                                        <span class="cuts__card-price" aria-label="Price: 145 dollars">145</span>
+                                    </div>
+                                </article>
+                            </a>
+                        </li>
+                        <li class="cuts__card">
+                            <a href="menu.html" class="cuts__card-link">
+                                <article aria-label="Filet Mignon">
+                                    <div class="cuts__card-img is-overlay" aria-hidden="true"><img
+                                            src="images/cuts-filet-mignon.webp"
+                                            alt="Filet Mignon — center-cut tenderloin finished with marrow butter" />
+                                    </div>
+                                    <div class="cuts__card-body">
+                                        <span class="cuts__card-grade">BARREL-CUT &#183; SIGNATURE TENDER</span>
+                                        <h3 class="cuts__card-name">Filet Mignon</h3>
+                                        <p class="cuts__card-desc">Our most delicate selection, hand-carved from the
+                                            center-cut tenderloin and finished with a velvet glaze of smoked sea salt
+                                            and
+                                            marrow butter.</p>
+                                        <span class="cuts__card-price" aria-label="Price: 195 dollars">195</span>
+                                    </div>
+                                </article>
+                            </a>
+                        </li>
+                        <li class="cuts__card">
+                            <a href="menu.html" class="cuts__card-link">
+                                <article aria-label="Prime Rib">
+                                    <div class="cuts__card-img is-overlay" aria-hidden="true"><img
+                                            src="images/cuts-prime-rib.webp"
+                                            alt="Prime Rib — herb-crusted and slow-roasted to medium-rare" />
+                                    </div>
+                                    <div class="cuts__card-body">
+                                        <span class="cuts__card-grade">HERB-CRUSTED &#183; 12-HOUR ROASTED</span>
+                                        <h3 class="cuts__card-name">Prime Rib</h3>
+                                        <p class="cuts__card-desc">A classic cut prepared with a traditional herb rub
+                                            and
+                                            slow-roasted to a perfect medium-rare, served with a natural au jus and
+                                            sharp
+                                            horseradish.</p>
+                                        <span class="cuts__card-price" aria-label="Price: 125 dollars">125</span>
+                                    </div>
+                                </article>
+                            </a>
+                        </li>
+                        <li class="cuts__card">
+                            <a href="menu.html" class="cuts__card-link">
+                                <article aria-label="New York Strip">
+                                    <div class="cuts__card-img is-overlay" aria-hidden="true"><img
+                                            src="images/cuts-strip.webp"
+                                            alt="New York Strip — center-cut prime beef seared over open flame" />
+                                    </div>
+                                    <div class="cuts__card-body">
+                                        <span class="cuts__card-grade">CENTER-CUT &#183; PRIME CUT</span>
+                                        <h3 class="cuts__card-name">New York Strip</h3>
+                                        <p class="cuts__card-desc">A bold, rectangular selection featuring a deep,
+                                            savory
+                                            flavor profile. Prepared over an open flame to enhance the natural richness
+                                            of
+                                            the beef.</p>
+                                        <span class="cuts__card-price" aria-label="Price: 165 dollars">165</span>
+                                    </div>
+                                </article>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="craft" id="craft" aria-labelledby="craft-heading">
+            <canvas class="craft__flame-canvas" id="flameCanvas" aria-hidden="true"></canvas>
+            <div class="container craft__grid">
+                <div class="craft__text" data-craft-text>
+                    <div class="craft__header">
+                        <h2 id="craft-heading">THE ELEMENT OF<br /><em>CRAFT</em></h2>
+                        <p class="craft__subtitle" aria-hidden="true">Where the primal meets the precise</p>
+                        <p class="craft__body">We believe the most profound flavors are found in the elements
+                            themselves. By stripping away the distractions of modern kitchens, we return to a
+                            disciplined tradition of heat and patience. It is an uncompromising approach where the
+                            quality of the source is the only ingredient that matters.
+                        </p>
+                    </div>
+                    <ul class="craft__pillars" role="list">
+                        <li class="craft__pillar" data-pillar>
+                            <span class="craft__pillar-num" aria-hidden="true"><img src="images/flame.png"
+                                    alt="Flame icon" /></span>
+                            <span>Sustainably sourced Hickory and White Oak hardwoods</span>
+                        </li>
+                        <li class="craft__pillar" data-pillar>
+                            <span class="craft__pillar-num" aria-hidden="true"><img src="images/butchery.png"
+                                    alt="Butchery icon" /></span>
+                            <span>Hand-carved USDA Prime, aged for 45 days in-house</span>
+                        </li>
+                        <li class="craft__pillar" data-pillar>
+                            <span class="craft__pillar-num" aria-hidden="true"><img src="images/cow.png"
+                                    alt="Cattle icon" /></span>
+                            <span>100% Grass-fed Black Angus from family-owned ranches</span>
+                        </li>
+                        <li class="craft__pillar" data-pillar>
+                            <span class="craft__pillar-num" aria-hidden="true"><img src="images/clock.png"
+                                    alt="Clock icon" /></span>
+                            <span>A 12-minute static rest to ensure optimal juice retention</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="craft__visual" data-craft-visual>
+                    <div class="craft__img-frame">
+                        <img src="images/craft-flame.webp" alt="Chef cooking over a live open fire" />
+                        <div class="craft__img-glow" aria-hidden="true"></div>
+                    </div>
+                    <div class="craft__temp-badge" aria-label="Open flame temperature: 1200 degrees Fahrenheit">
+                        <span class="craft__temp-value" id="tempCounter" aria-live="polite">0</span>
+                        <span class="craft__temp-unit" aria-hidden="true">&#176;F</span>
+                        <span class="craft__temp-label">Open Flame</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wine-cellar" id="wine-cellar" aria-labelledby="wine-cellar-heading">
+            <div class="container">
+                <header class="wine-cellar__header">
+                    <h2 class="wine-cellar__heading" id="wine-cellar-heading">Wine Cellar</h2>
+                    <p class="wine-cellar__subtitle" aria-hidden="true">Foundational pours for exceptional cuts</p>
+                    <p class="wine-cellar__intro">Deep within the vault, we maintain a disciplined collection of
+                        heritage labels and allocated vintages. Each bottle is selected for its structural elegance and
+                        ability to stand alongside our live-fire char. A curated descent into the world's most
+                        foundational vineyards.</p>
+                </header>
+                <ul class="wine-cellar__grid" role="list">
+                    <li class="wine-cellar__card" data-wine-card>
+                        <div class="wine-cellar__card-inner" role="group"
+                            aria-label="Cabernet Sauvignon — hover or tap to learn more">
+                            <div class="wine-cellar__front">
+                                <div class="wine-cellar__img" aria-hidden="true"><img
+                                        src="images/wine-cellar-cabernet.webp"
+                                        alt="A glass of Cabernet Sauvignon being poured" />
+                                </div>
+                                <div class="wine-cellar__front-body">
+                                    <h3 class="wine-cellar__name">Cabernet Sauvignon</h3>
+                                    <span class="wine-cellar__label">ROBUST • DARK CHERRY • TOBACCO</span>
+                                </div>
+                            </div>
+                            <div class="wine-cellar__back">
+                                <p>Bold, structured, and unapologetic. This foundational selection of small-lot vintages
+                                    is defined by a disciplined evolution of age, offering a heavy, oak-matured finish
+                                    that anchors the palate against the most intense wood-fired preparations in our
+                                    vault.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="wine-cellar__card" data-wine-card>
+                        <div class="wine-cellar__card-inner" role="group"
+                            aria-label="Bordeaux Red — hover or tap to learn more">
+                            <div class="wine-cellar__front">
+                                <div class="wine-cellar__img" aria-hidden="true"><img
+                                        src="images/wine-cellar-bordeaux.webp" alt="A bottle of Bordeaux red wine" />
+                                </div>
+                                <div class="wine-cellar__front-body">
+                                    <h3 class="wine-cellar__name">Bordeaux Red</h3>
+                                    <span class="wine-cellar__label">EARTHY • MINERAL • STRUCTURED</span>
+                                </div>
+                            </div>
+                            <div class="wine-cellar__back">
+                                <p>A study in heritage and time. These traditional blends provide the structural
+                                    elegance needed to balance our seared, Prime cuts, leaning on a centuries-old
+                                    lineage of viticulture to deliver a sophisticated, bone-dry profile with every pour
+                                    from our vault.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="wine-cellar__card" data-wine-card>
+                        <div class="wine-cellar__card-inner" role="group"
+                            aria-label="Old Vine Zinfandel — hover or tap to learn more">
+                            <div class="wine-cellar__front">
+                                <div class="wine-cellar__img" aria-hidden="true"><img
+                                        src="images/wine-cellar-zinfandel.webp"
+                                        alt="Old vine Zinfandel in a cellar setting" />
+                                </div>
+                                <div class="wine-cellar__front-body">
+                                    <h3 class="wine-cellar__name">Old Vine Zinfandel</h3>
+                                    <span class="wine-cellar__label">JAMMY • BLACK PEPPER • SMOKE</span>
+                                </div>
+                            </div>
+                            <div class="wine-cellar__back">
+                                <p>Intentionally concentrated and robust. Harvested from century-old vines, this
+                                    selection thrives on a high-altitude intensity. The fruit profile is dense and
+                                    ink-like, providing a powerful, spicy bridge to the smoky, charred notes synonymous
+                                    with our live-fire craft.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="wine-cellar__card" data-wine-card>
+                        <div class="wine-cellar__card-inner" role="group"
+                            aria-label="Reserve Malbec — hover or tap to learn more">
+                            <div class="wine-cellar__front">
+                                <div class="wine-cellar__img" aria-hidden="true"><img
+                                        src="images/wine-cellar-malbec.webp"
+                                        alt="A glass of Reserve Malbec with deep red tones" />
+                                </div>
+                                <div class="wine-cellar__front-body">
+                                    <h3 class="wine-cellar__name">Reserve Malbec</h3>
+                                    <span class="wine-cellar__label">VELVETY • LUXURIOUS PLUM • COCOA</span>
+                                </div>
+                            </div>
+                            <div class="wine-cellar__back">
+                                <p>Deep textures with a floral core. A disciplined selection for those who seek maximum
+                                    intensity without the harsh edge of heavy tannins. It offers a lush, full-bodied
+                                    mouthfeel that lingers, defined by a velvety smoothness and a dark, concentrated
+                                    fruit profile.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="marquee" id="experience" role="region" aria-label="Key features of The Marble Reserve">
+            <div class="marquee__wrap">
+                <div class="marquee__track" id="expMarquee" aria-hidden="true">
+                    <span>LIVE-FIRE GASTRONOMY</span><span class="marquee__sep">&#10022;</span>
+                    <span>CURATED VINTAGES</span><span class="marquee__sep">&#10022;</span>
+                    <span>PRIVATE DINING</span><span class="marquee__sep">&#10022;</span>
+                    <span>WOOD-FIRED EXCELLENCE</span><span class="marquee__sep">&#10022;</span>
+                    <span>AGED TO PERFECTION</span><span class="marquee__sep">&#10022;</span>
+                    <span>SEASONAL SELECTIONS</span><span class="marquee__sep">&#10022;</span>
+                    <span>LIVE-FIRE GASTRONOMY</span><span class="marquee__sep">&#10022;</span>
+                    <span>CURATED VINTAGES</span><span class="marquee__sep">&#10022;</span>
+                    <span>PRIVATE DINING</span><span class="marquee__sep">&#10022;</span>
+                    <span>WOOD-FIRED EXCELLENCE</span><span class="marquee__sep">&#10022;</span>
+                    <span>AGED TO PERFECTION</span><span class="marquee__sep">&#10022;</span>
+                    <span>SEASONAL SELECTIONS</span><span class="marquee__sep">&#10022;</span>
+
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div data-component="reservation.html"></div>
+    <div data-component="footer.html"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

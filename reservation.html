@@ -1,0 +1,83 @@
+<section class="reservation" id="reserve" aria-labelledby="reserve-heading">
+    <div class="reservation__bg-lines" aria-hidden="true"></div>
+    <div class="container reservation__grid">
+        <div class="reservation__info">
+            <header class="reservation__header">
+                <h2 class="reservation__heading" id="reserve-heading">SECURE YOUR<br /><em>TABLE</em></h2>
+                <p class="reservation__subtitle" aria-hidden="true">Join Us For The Evening</p>
+            </header>
+            <dl class="reservation__details">
+                <div class="reservation__detail" data-reserve-item>
+                    <dt class="reservation__detail-label">Hours</dt>
+                    <dd class="reservation__detail-value">Tue &ndash; Sun &middot; 5:00 PM &ndash; 11:00 PM</dd>
+                </div>
+                <div class="reservation__detail" data-reserve-item>
+                    <dt class="reservation__detail-label">Location</dt>
+                    <dd class="reservation__detail-value">123 W. Main Street, Scottsdale, AZ 85250</dd>
+                </div>
+            </dl>
+        </div>
+        <form class="reservation__form" id="reserveForm" novalidate aria-label="Reservation request form">
+            <div class="reservation__form-row">
+                <div class="form-field">
+                    <input type="text" id="firstName" name="firstName" required placeholder=" "
+                        autocomplete="given-name" aria-required="true" />
+                    <label for="firstName">First Name</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+                <div class="form-field">
+                    <input type="text" id="lastName" name="lastName" required placeholder=" " autocomplete="family-name"
+                        aria-required="true" />
+                    <label for="lastName">Last Name</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+            </div>
+            <div class="reservation__form-row">
+                <div class="form-field">
+                    <input type="email" id="email" name="email" required placeholder=" " autocomplete="email"
+                        aria-required="true" />
+                    <label for="email">Email Address</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+                <div class="form-field">
+                    <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel" />
+                    <label for="phone">Phone Number</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+            </div>
+            <div class="reservation__form-row">
+                <div class="form-field">
+                    <input type="date" id="resDate" name="resDate" required placeholder=" " aria-required="true" />
+                    <label for="resDate" class="form-field__label--up">Date</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+                <div class="form-field">
+                    <select id="guests" name="guests" required aria-required="true">
+                        <option value="" disabled selected></option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6+ Guests</option>
+                    </select>
+                    <label for="guests" class="form-field__label--up">Party Size</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+            </div>
+            <div class="reservation__form-row reservation__form-row--full">
+                <div class="form-field">
+                    <textarea id="notes" name="notes" rows="3" placeholder=" "></textarea>
+                    <label for="notes">Special Requests</label>
+                    <span class="form-field__line" aria-hidden="true"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary reservation__submit">
+                <span class="btn-primary__text">Request Reservation</span>
+                <span class="btn-primary__shimmer" aria-hidden="true"></span>
+            </button>
+            <p class="reservation__note">Our team will confirm within 24 hours.</p>
+            <p class="reservation__status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+    </div>
+</section>
